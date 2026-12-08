@@ -1,3 +1,4 @@
+import { drawTemperatureChart } from './charts.js';
 import { fetchReadings } from './readings.js';
 
 const station = new URLSearchParams(location.search).get('station') ?? 'backyard';
@@ -8,3 +9,5 @@ if (latest) {
     document.querySelector('#humidity')!.textContent = `${latest.humidityPct.toFixed(0)} %`;
     document.querySelector('#wind')!.textContent = `${latest.windSpeedMs.toFixed(1)} m/s`;
 }
+
+drawTemperatureChart(document.querySelector('#chart')!, await fetchReadings(station, { hours: 24 }));
